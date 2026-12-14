@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "device_uid": "REPLACE_WITH_ESP32_ACCOUNT_UID",
+    "members": {
+      "REPLACE_WITH_MEMBER_1_UID": true,
+      "REPLACE_WITH_MEMBER_2_UID": true,
+      "REPLACE_WITH_MEMBER_3_UID": true,
+      "REPLACE_WITH_MEMBER_4_UID": true
+    }
+  },
+  "config": {
+    "mode": "AUTO",
+    "interval_s": 300,
+    "pump_ms": 3000,
+    "flow_ml_per_s": 10,
+    "soil_dry_adc": 3000,
+    "soil_wet_adc": 1300
+  },
+  "command": {
+    "water_now": false,
+    "requested_at": 0
+  },
+  "totals": {
+    "auto_ml_today": 0,
+    "auto_ml_total": 0,
+    "manual_ml_total": 0
+  }
+}

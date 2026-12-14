@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "author": "BarudakDev",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "potAuto", "top": -150, "left": -200, "attrs": { "value": "2200" } },
+    { "type": "wokwi-potentiometer", "id": "potManual", "top": -150, "left": -80, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht", "top": -170, "left": 60, "attrs": { "temperature": "30", "humidity": "70" } },
+    { "type": "wokwi-ds1307", "id": "rtc", "top": 230, "left": 180, "attrs": {} },
+    { "type": "wokwi-microsd-card", "id": "sd", "top": 60, "left": 260, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "float", "top": 220, "left": -150, "attrs": { "value": "1" } },
+    { "type": "wokwi-led", "id": "pumpLed", "top": 120, "left": -170, "attrs": { "color": "blue", "label": "Pompa" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 175, "left": -120, "rotate": 90, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "potAuto:VCC", "esp:3V3", "red", [] ],
+    [ "potAuto:GND", "esp:GND.1", "black", [] ],
+    [ "potAuto:SIG", "esp:34", "green", [] ],
+    [ "potManual:VCC", "esp:3V3", "red", [] ],
+    [ "potManual:GND", "esp:GND.1", "black", [] ],
+    [ "potManual:SIG", "esp:35", "green", [] ],
+
+    [ "dht:VCC", "esp:3V3", "red", [] ],
+    [ "dht:GND", "esp:GND.1", "black", [] ],
+    [ "dht:SDA", "esp:4", "orange", [] ],
+
+    [ "rtc:5V", "esp:5V", "red", [] ],
+    [ "rtc:GND", "esp:GND.2", "black", [] ],
+    [ "rtc:SDA", "esp:21", "blue", [] ],
+    [ "rtc:SCL", "esp:22", "purple", [] ],
+
+    [ "sd:VCC", "esp:3V3", "red", [] ],
+    [ "sd:GND", "esp:GND.2", "black", [] ],
+    [ "sd:CS", "esp:5", "gray", [] ],
+    [ "sd:SCK", "esp:18", "gray", [] ],
+    [ "sd:DO", "esp:19", "gray", [] ],
+    [ "sd:DI", "esp:23", "gray", [] ],
+
+    [ "float:2", "esp:32", "yellow", [] ],
+    [ "float:1", "esp:GND.1", "black", [] ],
+
+    [ "esp:26", "r1:1", "blue", [] ],
+    [ "r1:2", "pumpLed:A", "blue", [] ],
+    [ "pumpLed:C", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}

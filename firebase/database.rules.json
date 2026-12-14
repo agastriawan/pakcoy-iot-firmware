@@ -1,0 +1,61 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "devices": {
+      "$dev": {
+        ".read": "auth != null && (root.child('devices').child($dev).child('meta/members').child(auth.uid).val() === true || root.child('devices').child($dev).child('meta/device_uid').val() === auth.uid)",
+
+        "meta": {
+          ".write": false
+        },
+
+        "live": {
+          ".write": "auth != null && root.child('devices').child($dev).child('meta/device_uid').val() === auth.uid"
+        },
+
+        "history": {
+          ".write": "auth != null && root.child('devices').child($dev).child('meta/device_uid').val() === auth.uid"
+        },
+
+        "config": {
+          ".write": "auth != null && root.child('devices').child($dev).child('meta/members').child(auth.uid).val() === true",
+          "mode": { ".validate": "newData.isString() && (newData.val() === 'AUTO' || newData.val() === 'MANUAL_APP')" },
+          "interval_s": { ".validate": "newData.isNumber() && newData.val() >= 60 && newData.val() <= 3600" },
+          "pump_ms": { ".validate": "newData.isNumber() && newData.val() >= 500 && newData.val() <= 10000" },
+          "flow_ml_per_s": { ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 200" },
+          "soil_dry_adc": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 4095" },
+          "soil_wet_adc": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 4095" },
+          "$other": { ".validate": false }
+        },
+
+        "command": {
+          ".write": "auth != null && (root.child('devices').child($dev).child('meta/members').child(auth.uid).val() === true || root.child('devices').child($dev).child('meta/device_uid').val() === auth.uid)",
+          "water_now": { ".validate": "newData.isBoolean()" }
+        },
+
+        "totals": {
+          "auto_ml_today": {
+            ".write": "auth != null && root.child('devices').child($dev).child('meta/device_uid').val() === auth.uid",
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "auto_ml_total": {
+            ".write": "auth != null && root.child('devices').child($dev).child('meta/device_uid').val() === auth.uid",
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "manual_ml_total": {
+            ".write": "auth != null && root.child('devices').child($dev).child('meta/members').child(auth.uid).val() === true",
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          }
+        },
+
+        "manual_log": {
+          "$ts": {
+            ".write": "auth != null && root.child('devices').child($dev).child('meta/members').child(auth.uid).val() === true",
+            ".validate": "newData.hasChildren(['volume_ml']) && newData.child('volume_ml').isNumber() && newData.child('volume_ml').val() > 0"
+          }
+        }
+      }
+    }
+  }
+}

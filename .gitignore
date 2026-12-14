@@ -1,0 +1,14 @@
+# PlatformIO
+firmware/.pio/
+firmware/.vscode/
+
+# Secrets (WiFi, Firebase)
+firmware/include/secrets.h
+
+# Firebase CLI
+firebase/.firebaserc
+firebase/*.log
+
+# OS
+Thumbs.db
+.DS_Store
