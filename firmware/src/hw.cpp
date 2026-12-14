@@ -112,6 +112,7 @@ Readings readSensors() {
 
 PumpResult runPump(uint32_t ms) {
   PumpResult res = {0, 0, false};
+  if (ms == 0) return res;
   if (ms > MAX_PUMP_MS) ms = MAX_PUMP_MS;
   if (!readTankOk()) { res.aborted = true; return res; }
 

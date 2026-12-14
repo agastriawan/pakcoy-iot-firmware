@@ -46,12 +46,16 @@ static int decide(float soilPct, float temp, float hum, int hour) {
   return soilPct < SOIL_THRESHOLD_PCT ? 1 : 0;
 }
 
-// Detik sejak siraman terakhir (memakai jam RTC bila valid, millis bila tidak)
+// Detik sejak siraman terakhir (ambil selisih terkecil antara RTC dan millis)
 static uint32_t secondsSinceLastWater(uint32_t nowTs) {
+  uint32_t best = UINT32_MAX;
   if (nowTs && gTotals.last_water_ts && nowTs >= gTotals.last_water_ts)
-    return nowTs - gTotals.last_water_ts;
-  if (lastWaterMs) return (millis() - lastWaterMs) / 1000;
-  return UINT32_MAX;
+    best = nowTs - gTotals.last_water_ts;
+  if (lastWaterMs) {
+    uint32_t m = (millis() - lastWaterMs) / 1000;
+    if (m < best) best = m;
+  }
+  return best;
 }
 
 static void rolloverDay(uint32_t ts) {
@@ -143,6 +147,8 @@ static void runCycle() {
   recordRow(row);
 }
 
+static void pollConfig();
+
 // Perintah "Siram sekarang" dari aplikasi (hanya di mode MANUAL_APP)
 static void handleCommand() {
   RemoteCommand cmd;
@@ -150,9 +156,12 @@ static void handleCommand() {
 
   uint32_t ts = nowUtc();
   if (gSettings.mode != Mode::MANUAL_APP) {
-    cloudAckCommand("rejected_mode_auto", ts);
-    Serial.println(F("[CMD] ditolak: mode bukan MANUAL_APP"));
-    return;
+    pollConfig();
+    if (gSettings.mode != Mode::MANUAL_APP) {
+      cloudAckCommand("rejected_mode_auto", ts);
+      Serial.println(F("[CMD] ditolak: mode bukan MANUAL_APP"));
+      return;
+    }
   }
   if (secondsSinceLastWater(ts) < MIN_GAP_APP_S) {
     cloudAckCommand("rejected_min_gap", ts);

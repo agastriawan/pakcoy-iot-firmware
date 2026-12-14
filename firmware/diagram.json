@@ -4,8 +4,8 @@
   "editor": "wokwi",
   "parts": [
     { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
-    { "type": "wokwi-potentiometer", "id": "potAuto", "top": -150, "left": -200, "attrs": { "value": "2200" } },
-    { "type": "wokwi-potentiometer", "id": "potManual", "top": -150, "left": -80, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "potAuto", "top": -150, "left": -200, "attrs": { "value": "650" } },
+    { "type": "wokwi-potentiometer", "id": "potManual", "top": -150, "left": -80, "attrs": { "value": "450" } },
     { "type": "wokwi-dht22", "id": "dht", "top": -170, "left": 60, "attrs": { "temperature": "30", "humidity": "70" } },
     { "type": "wokwi-ds1307", "id": "rtc", "top": 230, "left": 180, "attrs": {} },
     { "type": "wokwi-microsd-card", "id": "sd", "top": 60, "left": 260, "attrs": {} },
@@ -41,7 +41,7 @@
     [ "sd:DI", "esp:23", "gray", [] ],
 
     [ "float:2", "esp:32", "yellow", [] ],
-    [ "float:1", "esp:GND.1", "black", [] ],
+    [ "float:3", "esp:GND.1", "black", [] ],
 
     [ "esp:26", "r1:1", "blue", [] ],
     [ "r1:2", "pumpLed:A", "blue", [] ],

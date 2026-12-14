@@ -3,6 +3,7 @@
 #include "hw.h"
 #include <SD.h>
 #include <SPI.h>
+#include <esp_task_wdt.h>
 
 static bool ok = false;
 static const char *PATH_PENDING = "/pending.jsonl";
@@ -12,6 +13,9 @@ bool sdBegin() {
   ok = SD.begin(PIN_SD_CS);
   if (ok) {
     if (!SD.exists("/log")) SD.mkdir("/log");
+    if (!SD.exists(PATH_PENDING) && SD.exists(PATH_PENDING_TMP)) {
+      SD.rename(PATH_PENDING_TMP, PATH_PENDING);
+    }
     Serial.println(F("[SD] siap"));
   } else {
     Serial.println(F("[SD] gagal (cek kartu / kabel)"));
@@ -92,6 +96,7 @@ int sdFlushPending(bool (*sender)(const String &json), int maxRows) {
   int sentCount = 0, tried = 0;
   bool stop = false;
   while (in.available()) {
+    esp_task_wdt_reset();
     String line = in.readStringUntil('\n');
     line.trim();
     if (line.length() == 0) continue;

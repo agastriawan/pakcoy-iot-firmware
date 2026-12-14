@@ -20,6 +20,7 @@
 
         "config": {
           ".write": "auth != null && root.child('devices').child($dev).child('meta/members').child(auth.uid).val() === true",
+          ".validate": "!newData.hasChildren(['soil_dry_adc', 'soil_wet_adc']) || newData.child('soil_dry_adc').val() !== newData.child('soil_wet_adc').val()",
           "mode": { ".validate": "newData.isString() && (newData.val() === 'AUTO' || newData.val() === 'MANUAL_APP')" },
           "interval_s": { ".validate": "newData.isNumber() && newData.val() >= 60 && newData.val() <= 3600" },
           "pump_ms": { ".validate": "newData.isNumber() && newData.val() >= 500 && newData.val() <= 10000" },
@@ -31,7 +32,10 @@
 
         "command": {
           ".write": "auth != null && (root.child('devices').child($dev).child('meta/members').child(auth.uid).val() === true || root.child('devices').child($dev).child('meta/device_uid').val() === auth.uid)",
-          "water_now": { ".validate": "newData.isBoolean()" }
+          "water_now": { ".validate": "newData.isBoolean()" },
+          "requested_at": { ".validate": "newData.isNumber()" },
+          "last_result": { ".validate": "newData.isString()" },
+          "done_at": { ".validate": "newData.isNumber()" }
         },
 
         "totals": {
