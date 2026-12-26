@@ -24,8 +24,15 @@ static const uint32_t MIN_VALID_EPOCH = 1700000000UL;  // Nov 2023
 // ---------------- Relay / pompa ----------------
 static void relayWrite(bool on) {
 #if RELAY_ACTIVE_LOW
-  digitalWrite(PIN_RELAY, on ? LOW : HIGH);
+  // Modul relay 5 V tidak bisa dimatikan dengan HIGH 3,3 V: untuk OFF pin dilepas (INPUT).
+  if (on) {
+    pinMode(PIN_RELAY, OUTPUT);
+    digitalWrite(PIN_RELAY, LOW);
+  } else {
+    pinMode(PIN_RELAY, INPUT);
+  }
 #else
+  pinMode(PIN_RELAY, OUTPUT);
   digitalWrite(PIN_RELAY, on ? HIGH : LOW);
 #endif
 }
@@ -34,8 +41,6 @@ void relayOff() { relayWrite(false); }
 
 void hwBegin() {
   // Matikan relay secepat mungkin agar pompa tidak menyala saat boot
-  relayWrite(false);
-  pinMode(PIN_RELAY, OUTPUT);
   relayWrite(false);
 
   pinMode(PIN_FLOAT, INPUT_PULLUP);

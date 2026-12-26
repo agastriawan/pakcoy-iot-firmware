@@ -5,11 +5,11 @@
 #define DEVICE_ID "pakcoy01"
 
 // ---------- Pin ESP32 DevKit V1 ----------
-#define PIN_SOIL_AUTO   34   // ADC1, pot otomatis
-#define PIN_SOIL_MANUAL 35   // ADC1, pot manual (hanya dipantau)
+#define PIN_SOIL_AUTO   35   // ADC1, pot otomatis (sensor 2, pot kiri)
+#define PIN_SOIL_MANUAL 34   // ADC1, pot manual (sensor 1, pot kanan; hanya dipantau)
 #define PIN_DHT         4
 #define PIN_SD_CS       5    // SCK 18, MISO 19, MOSI 23 (VSPI)
-#define PIN_FLOAT       32   // INPUT_PULLUP, kabel lain ke GND
+#define PIN_FLOAT       27   // INPUT_PULLUP, kabel lain ke GND
 #define PIN_RELAY       26
 #define PIN_LED         2    // LED bawaan board
 // RTC DS3231: SDA 21, SCL 22 (I2C bawaan)
@@ -31,9 +31,9 @@
 // ---------- Default (bisa diubah dari aplikasi lewat /config) ----------
 #define DEF_INTERVAL_S      300     // 5 menit -> 288 baris/hari
 #define DEF_PUMP_MS         3000    // 3 detik per siraman
-#define DEF_FLOW_ML_PER_S   10.0f   // GANTI dengan hasil kalibrasi gelas ukur
-#define DEF_SOIL_DRY_ADC    3000    // sensor di udara kering = 0% KL
-#define DEF_SOIL_WET_ADC    1300    // 24 jam setelah jenuh + drainase = 100% KL
+#define DEF_FLOW_ML_PER_S   25.0f   // uji dosis 3 s, 26 Des 2026 (~75 mL)
+#define DEF_SOIL_DRY_ADC    3270    // sensor di udara kering = 0% KL
+#define DEF_SOIL_WET_ADC    1440    // sensor 2, 15 menit setelah siram (25 Des 2026); cek ulang setelah 24 jam
 
 // ---------- Pengaman pompa (F-3) ----------
 #define MAX_PUMP_MS             10000   // durasi maksimum satu siraman

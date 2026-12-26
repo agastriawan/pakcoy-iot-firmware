@@ -1,4 +1,4 @@
-// Firmware Sistem Penyiraman Otomatis Pakcoy (PRD 2)
+// Firmware Sistem Penyiraman Otomatis Cabai (PRD 2)
 // Prinsip: keputusan siram berjalan lokal di ESP32. WiFi/Firebase/aplikasi hanya pemantau.
 
 #include <Arduino.h>
@@ -279,7 +279,7 @@ static void runSelfTest() {
 void setup() {
   Serial.begin(115200);
   delay(200);
-  Serial.printf("\n=== Penyiraman Pakcoy FW %s (%s) ===\n", FW_VERSION, ENGINE);
+  Serial.printf("\n=== Penyiraman Cabai FW %s (%s) ===\n", FW_VERSION, ENGINE);
 
   esp_task_wdt_init(WDT_TIMEOUT_S, true);
   esp_task_wdt_add(NULL);
