@@ -7,6 +7,7 @@
 #include "types.h"
 #include "hw.h"
 #include "sdlog.h"
+#include "flashq.h"
 #include "cloud.h"
 
 #if USE_RF_MODEL
@@ -83,7 +84,10 @@ static void recordWater(const PumpResult &p, uint32_t ts, bool countAuto) {
 static void recordRow(const Row &row) {
   bool sent = cloudPushHistory(row);
   sdAppendDaily(row, sent);
-  if (!sent) sdAppendPending(row);
+  if (!sent) {
+    if (sdOk()) sdAppendPending(row);
+    if (!sdOk()) flashqAppend(row);  // tanpa microSD: simpan di memori internal
+  }
   cloudUpdateLive(row, ENGINE);
   cloudUpdateTotals();
 }
@@ -255,6 +259,7 @@ static void handleSerial() {
                   localIso(nowUtc()).c_str());
     Serial.printf("Total otomatis: hari ini %.1f mL, kumulatif %.1f mL, siraman hari ini %u\n",
                   gTotals.auto_ml_today, gTotals.auto_ml_total, gTotals.auto_water_today);
+    Serial.printf("Antrean memori internal: %u byte\n", (unsigned)flashqBytes());
   } else if (line.length()) {
     Serial.println(F("Perintah: status | adc | pump <ms> | cycle"));
   }
@@ -287,6 +292,7 @@ void setup() {
   settingsLoad();
   hwBegin();
   sdBegin();
+  flashqBegin();
   cloudBegin();
 
 #if defined(RF_SELFTEST) && RF_SELFTEST
@@ -328,6 +334,8 @@ void loop() {
       lastFlushMs = now;
       int n = sdFlushPending(cloudPushHistoryJson, PENDING_BATCH);
       if (n) Serial.printf("[SD] %d baris tertunda terkirim\n", n);
+      n = flashqFlush(cloudPushHistoryJson, PENDING_BATCH);
+      if (n) Serial.printf("[FLASH] %d baris tertunda terkirim\n", n);
     }
   }
 

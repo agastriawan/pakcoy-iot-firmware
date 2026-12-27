@@ -10,7 +10,7 @@ static const char *PATH_PENDING = "/pending.jsonl";
 static const char *PATH_PENDING_TMP = "/pending.tmp";
 
 bool sdBegin() {
-  ok = SD.begin(PIN_SD_CS);
+  ok = SD.begin(PIN_SD_CS, SPI, SD_SPI_HZ);
   if (ok) {
     if (!SD.exists("/log")) SD.mkdir("/log");
     if (!SD.exists(PATH_PENDING) && SD.exists(PATH_PENDING_TMP)) {

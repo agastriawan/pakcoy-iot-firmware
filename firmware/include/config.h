@@ -9,6 +9,7 @@
 #define PIN_SOIL_MANUAL 34   // ADC1, pot manual (sensor 1, pot kanan; hanya dipantau)
 #define PIN_DHT         4
 #define PIN_SD_CS       5    // SCK 18, MISO 19, MOSI 23 (VSPI)
+#define SD_SPI_HZ       1000000 // 1 MHz (bawaan 4 MHz): lebih tahan gangguan kabel jumper
 #define PIN_FLOAT       27   // INPUT_PULLUP, kabel lain ke GND
 #define PIN_RELAY       26
 #define PIN_LED         2    // LED bawaan board
@@ -52,6 +53,7 @@
 #define CONFIG_POLL_MS      30000UL     // cek /config tiap 30 detik
 #define PENDING_FLUSH_MS    30000UL     // kirim ulang data tertunda
 #define PENDING_BATCH       20          // baris tertunda per kali kirim
+#define FLASHQ_MAX_BYTES    700000      // batas antrean di memori internal (sekitar 1 minggu)
 #define WIFI_RETRY_MS       30000UL
 #define NTP_RESYNC_MS       (6UL * 3600UL * 1000UL)
 
